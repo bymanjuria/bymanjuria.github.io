@@ -23,8 +23,18 @@ jobs:
           ref: published
           persist-credentials: false
           lfs: true
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: release
+      - name: Apply portfolio updates
+        run: |
+          cp -R release/portfolio/. site/
+          sed -i '/<button class="desktop-icon" data-open="cleaning"/d' site/index.html
+          test -s site/assets/projects/cleaning/website-preview.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - uses: actions/deploy-pages@v4
         id: deployment
