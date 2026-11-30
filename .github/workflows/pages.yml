@@ -38,3 +38,7 @@ jobs:
           path: site
       - uses: actions/deploy-pages@v4
         id: deployment
+        continue-on-error: true
+      - name: Retry Pages deployment
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
