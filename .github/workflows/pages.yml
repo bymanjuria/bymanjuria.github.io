@@ -37,6 +37,9 @@ jobs:
             -e '/data-open="live"/s@assets/ui-optimized/desktop/live.png@assets/ui-optimized/stickers/graffiti.png@' \
             -e '/data-open="video"/s@assets/ui-optimized/desktop/video.png@assets/ui-optimized/stickers/dvd.png@' site/index.html
           test "$(grep -c 'assets/ui-optimized/stickers/' site/index.html)" -eq 4
+          # Keep the icon sources declared by the desktop markup.
+          sed -i '/img.src=.*assets\/ui-optimized\/desktop\//d' site/v14-project2.js
+          sed -i 's@src="v14-project2.js"@src="v14-project2.js?v=stickers"@' site/index.html
           test -s site/assets/projects/cleaning/website-preview.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
