@@ -32,11 +32,12 @@ jobs:
         run: |
           cp -R release/portfolio/. site/
           sed -i '/<button class="desktop-icon" data-open="cleaning"/d' site/index.html
-          sed -i -e '/data-open="cover"/s@assets/ui-optimized/desktop/cover.png@assets/ui-optimized/stickers/browser.png@' \
+          sed -i -e '/data-open="cover"/s@assets/ui-optimized/desktop/cover.png@assets/ui-optimized/stickers/stop.png@' \
             -e '/data-open="studio"/s@assets/ui-optimized/desktop/studio.png@assets/ui-optimized/stickers/offtop.png@' \
             -e '/data-open="live"/s@assets/ui-optimized/desktop/live.png@assets/ui-optimized/stickers/graffiti.png@' \
             -e '/data-open="video"/s@assets/ui-optimized/desktop/video.png@assets/ui-optimized/stickers/dvd.png@' site/index.html
           test "$(grep -c 'assets/ui-optimized/stickers/' site/index.html)" -eq 4
+          sed -i 's@src="cleaning-project.js"@src="cleaning-project.js?v=cover-stop"@' site/index.html
           # Keep the icon sources declared by the desktop markup.
           sed -i '/img.src=.*assets\/ui-optimized\/desktop\//d' site/v14-project2.js
           sed -i 's@src="v14-project2.js"@src="v14-project2.js?v=stickers"@' site/index.html

@@ -186,7 +186,7 @@
     folder.style.setProperty('--x', '42%');
     folder.style.setProperty('--y', '19%');
     folder.setAttribute('aria-label', tr('Open web projects', 'Открыть веб-проекты'));
-    folder.innerHTML = `<span class="desktop-thumb has-image"><img class="desktop-folder-image" src="assets/ui-optimized/stickers/stop.png" alt=""></span><span>${tr('WEB PROJECTS', 'ВЕБ-ПРОЕКТЫ')}</span>`;
+    folder.innerHTML = `<span class="desktop-thumb has-image"><img class="desktop-folder-image" src="assets/ui-optimized/stickers/browser.png" alt=""></span><span>${tr('WEB PROJECTS', 'ВЕБ-ПРОЕКТЫ')}</span>`;
     document.getElementById('desktopIcons')?.appendChild(folder);
     // Reuse the existing click and drag conventions by cloning the event setup
     // from an established launcher through a harmless synthetic click route.
